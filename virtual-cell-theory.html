@@ -30,12 +30,12 @@ description: Two papers on what a virtual cell can predict in principle for cell
       <h3><a href="{{ pdf_a }}">How much of a perturbation response can the unperturbed state predict?</a></h3>
       <p class="theory-sub">Ceilings, sample sizes and certificates for unseen cell contexts</p>
       <p class="theory-meta"><strong>Li Meng</strong> · Theory manuscript, December 2026 · 18 pages</p>
-      <p>In a latent linear model, the response of a new cell context splits into a visible part, which its unperturbed profile can see, and a hidden part, which it cannot. The split sets a floor under the prediction error.</p>
+      <p>Suppose that a cell's response depends linearly on its internal state. The response of a new cell context then has a visible part, which its unperturbed profile reveals, and a hidden part, which it does not. The hidden part sets a floor under the prediction error.</p>
       <ul class="theory-results">
-        <li>No linear predictor has an error below the hidden variance <i>H</i>. For Gaussian states, no predictor of any kind does.</li>
-        <li>Averaging the profile over <i>n</i> cells adds at most a constant divided by <i>n</i> to that error.</li>
-        <li>With Gaussian contexts, least squares beats the mean response only with more than <span class="nowrap">1 + <i>p</i>(1 + <i>H</i>/<i>V</i>)</span> independent training contexts, where <i>p</i> is the visible dimension and <i>V</i> the visible variance.</li>
-        <li>Measuring other perturbations in the new context lowers the floor by exactly the hidden variance they reveal.</li>
+        <li>No linear predictor can have an error below the variance of the hidden part. If the states are Gaussian, no predictor of any kind can.</li>
+        <li>Measuring the profile from <i>n</i> cells adds an error of at most a constant divided by <i>n</i>.</li>
+        <li>Least squares beats the simplest guess, the average response, only with enough training contexts. For Gaussian states the number is more than <span class="nowrap">1 + <i>p</i>(1 + <i>H</i>/<i>V</i>)</span>, where <i>p</i> counts the visible dimensions and <i>H</i> and <i>V</i> are the hidden and visible variance.</li>
+        <li>Measuring a few other perturbations in the new context lowers the floor by exactly the hidden variance they reveal.</li>
       </ul>
       <div class="actions"><a class="button" href="{{ pdf_a }}">Read the paper (PDF)</a><a class="text-link" href="{{ repo }}/tree/main/paper-a-ceilings">Lean proofs</a></div>
     </div>
@@ -49,11 +49,11 @@ description: Two papers on what a virtual cell can predict in principle for cell
       <h3><a href="{{ pdf_b }}">When does similarity to measured contexts determine predictability?</a></h3>
       <p class="theory-sub">Inverse Lipschitz recovery with free and fixed sample geometry</p>
       <p class="theory-meta"><strong>Li Meng</strong> · Research manuscript, December 2026 · 35 pages</p>
-      <p>Transfer to a new cell context rests on the idea that similar cells respond alike. Written as a Lipschitz bound with smoothness <i>L</i>, the idea gives an error that can be guaranteed, and shows where similarity stops deciding.</p>
+      <p>Predictions for a new cell context usually rest on the idea that similar cells respond alike. The paper states this as a limit: between two contexts, the response changes by at most <i>L</i> times the distance between their unperturbed profiles. It then works out which error can be guaranteed.</p>
       <ul class="theory-results">
-        <li>The best guaranteed error lies between <span class="nowrap"><i>Lρ</i> − <i>H</i></span> and <i>Lρ</i>. Here <i>ρ</i> is the distance to the most similar measured context and <i>H</i> is half the range of the measured responses.</li>
-        <li>If the nearest distances of two new contexts differ by more than <i>H</i>/<i>L</i>, the closer one is always easier to predict. Among equally similar contexts, every ranking is possible.</li>
-        <li>With the measured contexts fixed, the best case becomes a colouring problem. For a graph drawn on a square lattice with two gap values, the smallest simultaneous miss is 0 if three colours suffice and 1/14 if they do not.</li>
+        <li>The guaranteed error is at most <i>L</i> times the distance to the most similar measured context. It can be lower than that, but by no more than half the range of the measured responses.</li>
+        <li>A clearly closer context is always easier to predict. When two contexts are about equally close, similarity no longer decides, and either can be the easier one.</li>
+        <li>When the measured contexts are fixed, finding the best case for all new contexts at once is a graph colouring problem. The paper shows how much is lost when no valid colouring exists.</li>
       </ul>
       <div class="actions"><a class="button" href="{{ pdf_b }}">Read the paper (PDF)</a><a class="text-link" href="{{ repo }}/tree/main/paper-b-similarity">Lean proofs</a><a class="text-link" href="{{ repo }}/tree/main/paper-b-similarity/supplement">Numerical supplement</a></div>
     </div>

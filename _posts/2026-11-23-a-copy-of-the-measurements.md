@@ -7,13 +7,13 @@ reading_time: 9
 tags: [Perturbation prediction, Single-cell, Foundation models, Virtual Cell Challenge]
 description: What Team UiO learned from the Virtual Cell Challenge 2026, where effects measured in public screens beat perturbation models on unseen cell lines.
 ---
-In October the Arc Institute posed a question that sounds like the definition of a virtual cell. Take a human cell line that has never been perturbed in the lab. You are given its control cells, 18,400 of them, and nothing else about it. Now predict what happens to it when each of 300 genes is knocked down with CRISPRi, as 400 single cells per knockdown. Three such lines made 360,000 cells to generate. An evaluator, cell-eval2, scored them on six metrics, each scaled so that 0 is the line's mean and 1 is an independent replicate of the experiment.
+In August the Arc Institute posed a question that sounds like the definition of a virtual cell. Take a human cell line that has never been perturbed in the lab. You are given its control cells, 18,400 of them, and nothing else about it. Now predict what happens to it when each of 300 genes is knocked down with CRISPRi, as 400 single cells per knockdown. Three such lines made 360,000 cells to generate. An evaluator, cell-eval2, scored them on six metrics, each scaled so that 0 is the line's mean and 1 is an independent replicate of the experiment.
 
 We entered as Team UiO on 13 October and submitted our final entry on 5 November. It finished 41st of 807 on the final leaderboard, with a score of 0.2594. This note is about what got us there, which was less a model than a way of handling measurements, and about what the winners did that we did not. The full account, with every component attributed to whoever built it, is in [the paper on the project page]({{ '/vcc2026/' | relative_url }}).
 
 ## The baseline that would not lose
 
-The first thing we tried was the obvious one, a model trained to predict perturbation responses. It did badly. On our first local fold, copying the measured effects of the same knockdowns in another cell line, HEK293T, scored 0.286. Stack, a model built for this kind of prediction, scored −0.012 zero-shot and −0.049 after fine-tuning. State's perturbation model, run zero-shot, landed about 0.39 below the plain mean of the measured tables.
+The first thing we tried was the obvious one, a model trained to predict perturbation responses. It did badly. We tested ideas by holding out cell lines that had already been measured and scoring our predictions for them. We call each held-out line a local fold. On the first fold, copying the measured effects of the same knockdowns in another cell line, HEK293T, scored 0.286. Stack, a model built for this kind of prediction, scored −0.012 zero-shot and −0.049 after fine-tuning. State's perturbation model, run zero-shot, landed about 0.39 below the plain mean of the measured tables.
 
 The reason is not mysterious once you look at the data. A knockdown that has been measured in other cell lines is a strong prior for a new one, and by the organisers' count all but one of the 300 test targets had been measured somewhere. A model has to beat that prior, not zero. So we built on measurements, and every learned part had to prove itself against them.
 
@@ -23,7 +23,7 @@ The skeleton came from AtlasShift, a public baseline under the MIT licence. It t
 
 What we added sits between its profile step and its generator. Effects came from five screens: K562 genome-wide, HCT116 and HEK293T, the 2025 challenge's H1 cells, and KOLF2.1J. We shrank each source by its own sampling noise, with an adaptive-shrinkage prior fitted per expression decile, and fused the sources by direction so that each had the same say. We removed the top 15 axes of variation in the new line's control cells from every predicted change, an idea we took from other teams' notes on the board. And because the K562 screen measures only 7,681 genes, we filled in the rest with a regression on the new line's control axes. In our folds 47% of the truth's energy lay on those missing genes.
 
-On top of the tables sit residual heads, TabPFN regressors on frozen embeddings from 16 single-cell foundation models. They are only allowed to amplify changes the table already makes, never to add a new direction. A call list then lifts genes that sit just past a per-gene detection line, in the direction of a pooled posterior. Two external predictors, UPM and PIE, contribute direction only, with their weights read on cell lines that neither they nor our sources had seen.
+On top of the tables sit residual heads, TabPFN regressors on frozen embeddings from 16 single-cell foundation models. They are only allowed to amplify changes the table already makes, never to add a new direction. A call list then lifts genes that sit just past a per-gene detection line, in the direction of a pooled posterior. Two published perturbation models, UPM and PIE, contribute direction only, with their weights read on cell lines that neither they nor our sources had seen.
 
 ## Filling to the kink
 
@@ -33,7 +33,7 @@ In a toy model with a single direction, this means a weakly aligned prediction s
 
 ## How much the foundation models did
 
-We counted, step by step, what each change added and whether it touched a foundation model. Foundation models gave about a tenth of our improvement. Most of that tenth sits at the two ends of the project, in the first residual heads and in the external tables of the final entry, and the latter are estimates rather than measurements.
+We counted, step by step, what each change added and whether it touched a foundation model. Foundation models gave about 12% of our improvement. Most of that share sits at the two ends of the project, in the first residual heads and in the external tables of the final entry, and the latter are estimates rather than measurements.
 
 Two readings make the number less flattering than it looks. On the package of 27 October, removing the whole residual head changed the score by −0.0003, not separable from zero. And a head of the same form without the single-cell embeddings, still with a TabPFN regressor and protein features, added as much as the head with them. Without that control we would have credited the embeddings.
 
@@ -43,7 +43,7 @@ This is not a verdict on foundation models in general. It says what they added o
 
 Our best validation upload scored 0.1882, rank 347 of 1,635 on the frozen board. On the final leaderboard, scored on three other lines, the entry reached 0.2594 and ranked 41st. Thirteen other entries lie within 0.004 of ours, and the organisers report that redrawing an entry's cells moved its score by up to 0.004, so our rank is really one of a band from 33 to 46.
 
-Our local folds had forecast about 0.32. That forecast rested on a single pair of local and board scores, made on the validation lines, and on folds reused for hundreds of comparisons. We cannot separate those causes from each other or from the change of cell lines. The shortfall sits in mse, nmae and reach, not in pds.
+Our local folds had forecast about 0.32. That forecast rested on a single pair of local and board scores, made on the validation lines, and on folds reused for hundreds of comparisons. We cannot separate those causes from each other or from the change of cell lines. The shortfall sits in three of the six metrics: mse and nmae, which read how large each change is, and reach, which asks how many of the truly changed genes we cover before our directions become unreliable. It does not sit in pds, which asks whether each prediction is closer to its own knockdown than to the others.
 
 ## What the winners did
 

@@ -5,7 +5,7 @@ description: Li Meng is a postdoctoral AI researcher at the University of Oslo w
 ---
 <section class="hero shell">
   <div class="hero-copy">
-    <a class="hero-news" href="{{ '/vcc2026/' | relative_url }}"><b>New</b>Virtual Cell Challenge 2026: the paper and project page</a>
+    <a class="hero-news" href="{{ '/virtual-cell-theory/' | relative_url }}"><b>New</b>Virtual cell theory: two papers checked in Lean</a>
     <div class="byline">
       <img src="{{ '/assets/img/li-meng.jpg' | relative_url }}" alt="Portrait of Li Meng" width="56" height="56">
       <div><strong>Li Meng</strong><span>Postdoctoral researcher, University of Oslo</span></div>
@@ -22,13 +22,6 @@ description: Li Meng is a postdoctoral AI researcher at the University of Oslo w
     {% include fig-signal.html %}
     <figcaption class="fig-caption">Multi-channel neural recordings on the left. The amber window marks an event, and a learned model maps it to one region of the latent structure on the right.</figcaption>
   </figure>
-</section>
-
-<section class="question">
-  <div class="shell">
-    <p>How can a model infer the hidden state of a living system, and how that state changes, from measurements that are noisy, incomplete, and mostly unlabeled?</p>
-    <div class="small">The question behind each of the three directions below.</div>
-  </div>
 </section>
 
 <section class="section shell">
@@ -60,7 +53,7 @@ description: Li Meng is a postdoctoral AI researcher at the University of Oslo w
       <div>
         <h3 class="pub-title">Gene perturbation and cell states in the early embryo</h3>
         <p class="pub-meta"><b>GENESIS</b> convergence environment, University of Oslo</p>
-        <p class="pub-summary">I am responsible for designing the machine-learning models for gene perturbation, which model how perturbing a gene shifts cell and embryo states. Alongside them, I develop deep-learning methods that learn these states from single-cell and spatial transcriptomics, epigenetic markers, and live microscopy, to find what drives the self-organisation of the early mouse embryo.</p>
+        <p class="pub-summary">I am responsible for designing the machine-learning models that predict how perturbing a gene shifts cell and embryo states. Alongside them, I develop deep-learning methods that learn these states from single-cell and spatial transcriptomics, epigenetic markers, and live microscopy, to find what drives the self-organisation of the early mouse embryo.</p>
       </div>
       <div class="pub-links"><a href="https://www.uio.no/english/research/strategic-research-areas/life-science/research/convergence-environments/genesis/index.html">GENESIS project</a></div>
     </article>
@@ -76,9 +69,9 @@ description: Li Meng is a postdoctoral AI researcher at the University of Oslo w
     <article class="pub-row">
       <div class="pub-year">2026</div>
       <div>
-        <h3 class="pub-title">Speech decoding for an implantable brain-computer interface</h3>
+        <h3 class="pub-title">Speech decoding for an implantable <span class="nowrap">brain-computer</span> interface</h3>
         <p class="pub-meta"><b>Neuralicorn (西湖灵犀)</b>, algorithm lead</p>
-        <p class="pub-summary">I led the company's speech-decoding experiment from start to finish: the experimental paradigm, brain-to-text decoding from neural-network phoneme decoding to language-model decoding, the end-to-end pipeline, and clinical data collection with the partner hospital.</p>
+        <p class="pub-summary">I led the company's speech-decoding experiment from start to finish: the experimental paradigm, a decoder that turns neural activity into phonemes and then, with a language model, into text, the code pipeline around it, and clinical data collection with the partner hospital.</p>
       </div>
       <div class="pub-links"></div>
     </article>
@@ -86,7 +79,7 @@ description: Li Meng is a postdoctoral AI researcher at the University of Oslo w
       <div class="pub-year">2025 to 2026</div>
       <div>
         <h3 class="pub-title">Brain-state representations from EEG for dementia-risk screening</h3>
-        <p class="pub-meta"><b>AI-Mind</b>, Horizon 2020, at OsloMet, then <b>eBRAIN-Health</b>, Horizon Europe, at the University of Oslo</p>
+        <p class="pub-meta"><b>AI-Mind</b>, Horizon 2020, at OsloMet, then <b class="nowrap">eBRAIN-Health</b>, Horizon Europe, at the University of Oslo</p>
         <p class="pub-summary">I was responsible for the machine learning in AI-Mind, on high-density EEG from a cohort of 1,000 participants in four countries. The self-supervised pre-training I led raised balanced accuracy by more than 10% in some experimental designs when labels were scarce, and time-aware models followed brain-network dynamics over four longitudinal visits. I presented the results to the European Commission reviewers in Rome, and later built the automated EEG pipeline for the same cohort.</p>
       </div>
       <div class="pub-links"><a href="https://www.ai-mind.eu/">AI-Mind project</a><a href="https://www.ai-mind.eu/blog/2025/12/">Rome assembly</a></div>
@@ -117,7 +110,7 @@ description: Li Meng is a postdoctoral AI researcher at the University of Oslo w
   <div>
     <div class="section-head"><h2>Now and recent</h2></div>
     <ol class="timeline">
-      {% for item in site.data.news %}<li><time>{{ item.date }}</time><p>{% if item.url %}<a href="{{ item.url }}">{{ item.text }}</a>{% else %}{{ item.text }}{% endif %}</p></li>{% endfor %}
+      {% for item in site.data.news %}<li><time>{{ item.date }}</time><p>{% if item.link %}{% capture news_link %}<a href="{{ item.url }}">{{ item.link }}</a>{% endcapture %}{{ item.text | replace_first: item.link, news_link }}{% else %}{{ item.text }}{% endif %}</p></li>{% endfor %}
     </ol>
   </div>
   <div>

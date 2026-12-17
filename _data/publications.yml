@@ -4,10 +4,34 @@
   authors: Li Meng, Morten Goodwin, Anis Yazidi, Paal Engelstad
   venue: Nordic Machine Intelligence
   type: Journal
-  summary: Introduces C+, a manifold-capacity regularizer that raises representational diversity at the batch level. It improves DIM-UA on Atari state representations and gives gains for SimCLR and Barlow Twins across datasets.
+  summary: Introduces C+, a manifold-capacity regulariser that raises representational diversity at the batch level. It improves DIM-UA on Atari state representations and gives gains for SimCLR and Barlow Twins across datasets.
   tags: [Manifold capacity, Self-supervised learning, State representation learning]
   links:
     paper: https://doi.org/10.5617/nmi.13235
+- year: 2026
+  featured: false
+  title: "How much of a perturbation response can the unperturbed state predict? Ceilings, sample sizes and certificates for unseen cell contexts"
+  authors: Li Meng
+  venue: Manuscript
+  type: Preprint
+  summary: Separates what an unperturbed cell profile can reveal about a perturbation response from what stays hidden, and derives the lowest possible error, the number of cells and the number of training contexts this implies. Every result is checked in Lean 4.
+  tags: [Virtual cell, Perturbation prediction, Formal verification]
+  links:
+    paper: /assets/papers/virtual-cell-ceilings-li-meng.pdf
+    code: https://github.com/mengli11235/virtual-cell-theories/tree/main/paper-a-ceilings
+    page: /virtual-cell-theory/
+- year: 2026
+  featured: false
+  title: "When does similarity to measured contexts determine predictability? Inverse Lipschitz recovery with free and fixed sample geometry"
+  authors: Li Meng
+  venue: Manuscript
+  type: Preprint
+  summary: Assumes that similar cells respond alike and works out which prediction error can then be guaranteed for a new cell context, when similarity decides which context is easier, and when it does not. Every result is checked in Lean 4.
+  tags: [Virtual cell, Optimal recovery, Formal verification]
+  links:
+    paper: /assets/papers/virtual-cell-similarity-li-meng.pdf
+    code: https://github.com/mengli11235/virtual-cell-theories/tree/main/paper-b-similarity
+    page: /virtual-cell-theory/
 - year: 2026
   featured: false
   title: "Effect-table transfer, call lists and capped-MSE calibration: an attributed account of a Virtual Cell Challenge 2026 entry"
@@ -61,7 +85,7 @@
   authors: Li Meng, Morten Goodwin, Anis Yazidi, Paal Engelstad
   venue: IEEE Transactions on Games
   type: Journal
-  summary: Replaces fixed randomized priors with Gaussian noise to sustain ensemble diversity and improve deep exploration in Atari games.
+  summary: Replaces fixed randomised priors with Gaussian noise to sustain ensemble diversity and improve deep exploration in Atari games.
   tags: [Deep reinforcement learning, Exploration, DQN]
   links:
     arxiv: https://arxiv.org/abs/2203.01004
