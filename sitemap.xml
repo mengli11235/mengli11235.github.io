@@ -5,6 +5,8 @@ layout: null
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{{ '/' | absolute_url }}</loc></url>
   <url><loc>{{ '/research/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/virtual-cell-theory/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/vcc2026/' | absolute_url }}</loc></url>
   <url><loc>{{ '/publications/' | absolute_url }}</loc></url>
   <url><loc>{{ '/writing/' | absolute_url }}</loc></url>
   <url><loc>{{ '/about/' | absolute_url }}</loc></url>

@@ -1,7 +1,13 @@
 - label: Research
   url: /research/
-- label: VCC 2026
-  url: /vcc2026/
+- label: Virtual cell
+  children:
+    - label: Theory
+      note: Two papers, checked in Lean
+      url: /virtual-cell-theory/
+    - label: VCC 2026
+      note: Our challenge entry, 41st of 807
+      url: /vcc2026/
 - label: Publications
   url: /publications/
 - label: Writing

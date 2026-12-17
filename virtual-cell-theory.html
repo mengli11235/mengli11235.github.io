@@ -1,0 +1,126 @@
+---
+layout: default
+title: Virtual cell theory
+permalink: /virtual-cell-theory/
+description: Two papers on what a virtual cell can predict in principle for cell contexts that were never perturbed, with every result checked in Lean 4, and why I use Lean for this.
+---
+{% assign repo = 'https://github.com/mengli11235/virtual-cell-theories' %}
+{% assign pdf_a = '/assets/papers/virtual-cell-ceilings-li-meng.pdf' | relative_url %}
+{% assign pdf_b = '/assets/papers/virtual-cell-similarity-li-meng.pdf' | relative_url %}
+<section class="vcc-hero theory-hero shell">
+  <div>
+    <h1>What can a virtual cell predict, in principle?</h1>
+    <p class="lede">Virtual cell models are asked how cells will respond to a perturbation that was never tried on them. These two papers ask how much of the answer the available measurements contain, before any model is chosen. Every result is checked by computer in Lean 4.</p>
+    <div class="actions">
+      <a class="button" href="#papers">See the papers</a>
+      <a class="text-link" href="{{ repo }}">Lean code on GitHub</a>
+      <a class="text-link" href="#why-lean">Why Lean</a>
+    </div>
+  </div>
+  <figure class="hero-figure">
+    {% include plate-theory.html %}
+    <figcaption class="fig-caption">Two cell states can leave the same unperturbed profile and still respond in opposite directions. No model that sees only the profile can tell them apart.</figcaption>
+  </figure>
+</section>
+
+<section class="section shell" id="papers">
+  <div class="section-head"><h2>Papers</h2><a class="text-link" href="#cite">Cite</a></div>
+  <article class="theory-paper" id="ceilings">
+    <div>
+      <h3><a href="{{ pdf_a }}">How much of a perturbation response can the unperturbed state predict?</a></h3>
+      <p class="theory-sub">Ceilings, sample sizes and certificates for unseen cell contexts</p>
+      <p class="theory-meta"><strong>Li Meng</strong> · Theory manuscript, December 2026 · 18 pages</p>
+      <p>In a latent linear model, the response of a new cell context splits into a visible part, which its unperturbed profile can see, and a hidden part, which it cannot. The split sets a floor under the prediction error.</p>
+      <ul class="theory-results">
+        <li>No linear predictor has an error below the hidden variance <i>H</i>. For Gaussian states, no predictor of any kind does.</li>
+        <li>Averaging the profile over <i>n</i> cells adds at most a constant divided by <i>n</i> to that error.</li>
+        <li>With Gaussian contexts, least squares beats the mean response only with more than <span class="nowrap">1 + <i>p</i>(1 + <i>H</i>/<i>V</i>)</span> independent training contexts, where <i>p</i> is the visible dimension and <i>V</i> the visible variance.</li>
+        <li>Measuring other perturbations in the new context lowers the floor by exactly the hidden variance they reveal.</li>
+      </ul>
+      <div class="actions"><a class="button" href="{{ pdf_a }}">Read the paper (PDF)</a><a class="text-link" href="{{ repo }}/tree/main/paper-a-ceilings">Lean proofs</a></div>
+    </div>
+    <figure class="theory-video">
+      <video controls preload="none" playsinline poster="{{ '/assets/img/theory/ceilings-poster.webp' | relative_url }}" aria-label="Explainer video for the paper on ceilings, with spoken narration and subtitles"><source src="{{ '/assets/video/virtual-cell-ceilings.mp4' | relative_url }}" type="video/mp4"></video>
+      <figcaption class="fig-caption">The paper explained in five minutes.</figcaption>
+    </figure>
+  </article>
+  <article class="theory-paper" id="similarity">
+    <div>
+      <h3><a href="{{ pdf_b }}">When does similarity to measured contexts determine predictability?</a></h3>
+      <p class="theory-sub">Inverse Lipschitz recovery with free and fixed sample geometry</p>
+      <p class="theory-meta"><strong>Li Meng</strong> · Research manuscript, December 2026 · 35 pages</p>
+      <p>Transfer to a new cell context rests on the idea that similar cells respond alike. Written as a Lipschitz bound with smoothness <i>L</i>, the idea gives an error that can be guaranteed, and shows where similarity stops deciding.</p>
+      <ul class="theory-results">
+        <li>The best guaranteed error lies between <span class="nowrap"><i>Lρ</i> − <i>H</i></span> and <i>Lρ</i>. Here <i>ρ</i> is the distance to the most similar measured context and <i>H</i> is half the range of the measured responses.</li>
+        <li>If the nearest distances of two new contexts differ by more than <i>H</i>/<i>L</i>, the closer one is always easier to predict. Among equally similar contexts, every ranking is possible.</li>
+        <li>With the measured contexts fixed, the best case becomes a colouring problem. For a graph drawn on a square lattice with two gap values, the smallest simultaneous miss is 0 if three colours suffice and 1/14 if they do not.</li>
+      </ul>
+      <div class="actions"><a class="button" href="{{ pdf_b }}">Read the paper (PDF)</a><a class="text-link" href="{{ repo }}/tree/main/paper-b-similarity">Lean proofs</a></div>
+    </div>
+    <figure class="theory-video">
+      <video controls preload="none" playsinline poster="{{ '/assets/img/theory/similarity-poster.webp' | relative_url }}" aria-label="Explainer video for the paper on similarity, with spoken narration and subtitles"><source src="{{ '/assets/video/virtual-cell-similarity.mp4' | relative_url }}" type="video/mp4"></video>
+      <figcaption class="fig-caption">The paper explained in five minutes.</figcaption>
+    </figure>
+  </article>
+</section>
+
+<section class="section shell" id="why-lean">
+  <div class="section-head"><h2>Why I check virtual cell theory in Lean</h2></div>
+  <div class="theory-why">
+    <div class="theory-why-text">
+      <p>This work starts from a strong personal interest in what virtual cells and AI can become together. A model that says how a cell will respond before anyone perturbs it would change how experiments are chosen, and I would like to understand what such a model can and cannot know.</p>
+      <p>What I missed was theory. Virtual cell models are mostly compared by their scores on benchmarks. A score says which model did better on one set of cells. It does not say how much could have been predicted at all, or whether a model that fails to beat the average response is a poor model or was given too little information. I met this question in the <a href="{{ '/vcc2026/' | relative_url }}">Virtual Cell Challenge 2026</a>, where on our first local test a copy of measured effects beat the perturbation models we tried.</p>
+      <p>At the same time, AI has become much better at proofs that a computer can check. AlphaProof writes its proofs in Lean, and together with AlphaGeometry it reached <a href="https://doi.org/10.1038/s41586-025-09833-y">silver-medal level</a> on the problems of the 2024 International Mathematical Olympiad. In March 2026 a collaboration between mathematicians and an AI system announced <a href="https://spectrum.ieee.org/ai-proof-verification">a Lean proof of the sphere-packing theorem in 24 dimensions</a>. Progress like this makes it realistic for one researcher to hold a new theory to a formal standard.</p>
+      <p>The proofs here were written with AI assistance and checked by Lean. A fluent argument from an AI system can still be wrong, and Lean is what makes the help usable, because it accepts a proof only if every step follows, whoever wrote it. Two things remain my responsibility. The formal statements have to say what the papers claim, and the assumptions have to make sense for cells. Lean cannot judge either.</p>
+      <p>The theory is also preparation for work on data. It names what has to be estimated: how much of a response is visible in the unperturbed state, how much is hidden, how noisy the readout is, and in which distance similar cells respond alike. Neither paper estimates these for real cells. That is the next step, and I want the statements to be right before I fit anything to them.</p>
+    </div>
+    <aside class="theory-check">
+      <div class="aside-group">
+        <h3>What Lean checked</h3>
+        <table>
+          <tr><th scope="col">Paper</th><th scope="col">Modules</th><th scope="col">Theorems</th></tr>
+          <tr><th scope="row"><a href="#ceilings">Ceilings</a></th><td>40</td><td>521</td></tr>
+          <tr><th scope="row"><a href="#similarity">Similarity</a></th><td>63</td><td>825</td></tr>
+        </table>
+      </div>
+      <div class="aside-group">
+        <h3>To what standard</h3>
+        <ul><li>Lean 4.19.0 with Mathlib v4.19.0</li><li>No unproved placeholders, and warnings treated as errors</li><li>Only the three standard axioms: propext, Classical.choice and Quot.sound</li></ul>
+      </div>
+      <div class="aside-group">
+        <h3>Check it yourself</h3>
+<pre><code>git clone {{ repo }}
+cd virtual-cell-theories/paper-a-ceilings
+lake exe cache get
+lake build</code></pre>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section shell theory-cite" id="cite">
+  <div class="section-head"><h2>Cite</h2></div>
+  <div class="vcc-cite">
+<pre><code>@unpublished{meng2026ceilings,
+  title  = {How much of a perturbation response can the unperturbed state predict?
+            {Ceilings}, sample sizes and certificates for unseen cell contexts},
+  author = {Meng, Li},
+  note   = {Manuscript, University of Oslo},
+  year   = {2026},
+  month  = dec,
+  url    = {https://www.meng.science/virtual-cell-theory/}
+}
+
+@unpublished{meng2026similarity,
+  title  = {When does similarity to measured contexts determine predictability?
+            {Inverse Lipschitz} recovery with free and fixed sample geometry},
+  author = {Meng, Li},
+  note   = {Manuscript, University of Oslo},
+  year   = {2026},
+  month  = dec,
+  url    = {https://www.meng.science/virtual-cell-theory/}
+}</code></pre>
+  </div>
+</section>
+
+<section class="collaborate"><div class="shell"><h2>Working on the theory of virtual cells, or on data that could test it?</h2><a class="button" href="mailto:{{ site.author.email }}">Start a conversation</a></div></section>

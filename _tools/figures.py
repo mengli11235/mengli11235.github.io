@@ -292,7 +292,58 @@ def plate_embryo():
     return "\n".join(o) + "\n"
 
 
+def plate_theory():
+    """Cell states projected onto the unperturbed profile. Two states that differ
+    only along the hidden direction share one shadow and respond differently."""
+    rng = random.Random(20261217)
+    W, H = 540, 400
+    ox, oy = 62, 232
+
+    def S(h, u, v):  # hidden axis, depth, height
+        return ox + 3.0 * h + .62 * u, oy - 1.0 * v + .52 * u - .30 * h
+
+    o = [f'<svg class="plate" viewBox="0 0 {W} {H}" role="img" aria-labelledby="theory-fig-t">',
+         '<title id="theory-fig-t">Cell states drawn as points, with lines that project them onto a plane, the unperturbed profile. '
+         'Two amber states land on the same point of the plane although their responses have opposite directions.</title>']
+    us = [-80 + 20 * k for k in range(13)]
+    vs = [-60 + 20 * k for k in range(12)]
+    for u in us:
+        o.append(f'<path class="fg-grid" d="{P([S(0, u, vs[0]), S(0, u, vs[-1])])}"/>')
+    for v in vs:
+        o.append(f'<path class="fg-grid" d="{P([S(0, us[0], v), S(0, us[-1], v)])}"/>')
+    pts = []
+    while len(pts) < 34:
+        h, u, v = rng.gauss(84, 22), rng.gauss(45, 38), rng.gauss(50, 38)
+        if not (34 < h < 140 and -62 < u < 142 and -44 < v < 142):
+            continue
+        if abs(u - 40) < 20 and abs(v - 58) < 22:
+            continue
+        pts.append((h, u, v))
+    for h, u, v in pts:
+        o.append(f'<path class="fg-grid" d="{P([S(0, u, v), S(h, u, v)])}"/>')
+    for h, u, v in pts:
+        x, y = S(0, u, v)
+        o.append(f'<circle class="fg-pt" cx="{f(x)}" cy="{f(y)}" r="3"/>')
+    for h, u, v in pts:
+        x, y = S(h, u, v)
+        o.append(f'<circle class="fg-nuc" cx="{f(x)}" cy="{f(y)}" r="3"/>')
+    u, v, ha, hb = 40, 58, 62, 138
+    sh, a, b = S(0, u, v), S(ha, u, v), S(hb, u, v)
+    o.append(f'<path class="fg-link" d="{P([sh, b])}"/>')
+    for (x, y), up in ((a, -1), (b, 1)):
+        tip = y + up * 46
+        o.append(f'<path class="fg-event" d="M{f(x)} {f(y)} L{f(x)} {f(tip)} M{f(x - 6)} {f(tip - up * 8)} L{f(x)} {f(tip)} L{f(x + 6)} {f(tip - up * 8)}"/>')
+    for x, y in (a, b):
+        o.append(f'<circle class="fg-pt-a" cx="{f(x)}" cy="{f(y)}" r="5.5"/>')
+    o.append(f'<circle class="fg-pt-a" cx="{f(sh[0])}" cy="{f(sh[1])}" r="5.5"/>')
+    o.append(f'<text class="fg-label" x="12" y="390">Unperturbed profile</text>')
+    o.append(f'<text class="fg-label" x="300" y="390">Cell states</text>')
+    o.append('</svg>')
+    return "\n".join(o) + "\n"
+
+
 files = {
+    "plate-theory.html": plate_theory(),
     "fig-signal.html": hero(),
     "glyph-algorithms.html": glyph_algorithms(),
     "glyph-bci.html": glyph_bci(),

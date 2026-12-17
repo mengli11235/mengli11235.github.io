@@ -39,7 +39,19 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         {% for item in site.data.navigation %}
+          {% if item.children %}
+          {% assign in_group = false %}{% for child in item.children %}{% if page.url contains child.url %}{% assign in_group = true %}{% endif %}{% endfor %}
+          <div class="nav-group">
+            <button class="nav-group-toggle{% if in_group %} current{% endif %}" type="button" aria-expanded="false" aria-controls="nav-menu-{{ forloop.index }}">{{ item.label }}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+            <div class="nav-menu" id="nav-menu-{{ forloop.index }}">
+              {% for child in item.children %}
+              <a href="{{ child.url | relative_url }}" {% if page.url contains child.url %}aria-current="page"{% endif %}>{{ child.label }}<span>{{ child.note }}</span></a>
+              {% endfor %}
+            </div>
+          </div>
+          {% else %}
           <a href="{{ item.url | relative_url }}" {% if page.url contains item.url %}aria-current="page"{% endif %}>{{ item.label }}</a>
+          {% endif %}
         {% endfor %}
       </nav>
     </div>
